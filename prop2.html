@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="pageTitle">To'liq sayt sahifasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Umumiy uslublar */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Sektsiyalar uchun animatsiya klassi */
+        .animated-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effektlari uchun asos */
+        .card, .product-card, .why-us-card, .testimonial-card, .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover, .product-card:hover, .why-us-card:hover, .testimonial-card:hover, .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* ------------------ Header (Navigatsiya paneli) ------------------ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-logo {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .header-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            color: #333;
+        }
+
+        .header-logo p {
+            font-size: 12px;
+            margin: 0;
+            color: #777;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: #000;
+        }
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .language-switcher span {
+            color: #777;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .language-switcher span:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .language-switcher span.active {
+            color: #000;
+            background-color: #eee;
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-contact a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-contact i {
+            margin-right: 8px;
+            color: #333;
+        }
+
+        /* ------------------ Hero Section (asosiy banner) ------------------ */
+        .hero-section {
+            background-size: cover;
+            background-position: center;
+            height: 700px;
+            position: relative;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: hero-fade-in 1s ease-out forwards;
+        }
+
+        @keyframes hero-fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content .label {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 14px;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: hero-fade-in 0.8s ease-out forwards;
+        }
+
+        .hero-content h2 {
+            font-size: 60px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+            animation: hero-fade-in 1s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            animation: hero-fade-in 1s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            animation: hero-fade-in 1s ease-out forwards;
+            animation-delay: 0.6s;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* ------------------ Ikkinchi bo'lim (Kartochkalar) ------------------ */
+        .benefits-section {
+            padding: 50px 20px;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .benefits-section .section-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .benefits-section .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 250px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            background-color: #f1f1f1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+        }
+
+        .icon-container i {
+            font-size: 28px;
+            color: #555;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .phone-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #2c2c2c;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .phone-button:hover {
+            background-color: #444;
+        }
+
+        .phone-button i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        /* ------------------ Uchinchi bo'lim (Katalog) ------------------ */
+        .catalog-section {
+            padding: 50px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .catalog-section .section-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .catalog-section .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .product-cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 350px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0;
+            color: #333;
+            padding: 0 15px;
+        }
+
+        /* ------------------ To'rtinchi bo'lim (Granit) ------------------ */
+        .granite-section {
+            padding: 50px 20px;
+            background-color: #f8f8f8;
+        }
+
+        .granite-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .granite-image-container {
+            width: 50%;
+        }
+
+        .granite-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .granite-content {
+            width: 50%;
+            padding: 40px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .granite-content .label {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .granite-content h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+        }
+
+        .granite-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-order {
+            display: inline-flex;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background-color: #333;
+        }
+
+        .btn-order i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* ------------------ Beshinchi bo'lim (Nima uchun biz?) ------------------ */
+        .why-us-section {
+            padding: 50px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .why-us-section .section-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .why-us-cards-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .why-us-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 300px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .why-us-card .icon-container {
+            background-color: #f1f1f1;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+        }
+
+        .why-us-card .icon-container i {
+            font-size: 28px;
+            color: #555;
+        }
+
+        .why-us-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .why-us-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ------------------ Oltinchi bo'lim (Proyektlar) ------------------ */
+        .projects-section {
+            padding: 50px 20px;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .projects-section .section-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .projects-section .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .projects-slider-container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .projects-slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+
+        .projects-slider-nav:hover {
+            background-color: #fff;
+        }
+
+        .projects-slider-nav.left { left: 10px; }
+        .projects-slider-nav.right { right: 10px; }
+
+        .projects-slider-nav i { font-size: 20px; color: #555; }
+
+        .projects-cards-wrapper {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.5s ease;
+            width: max-content;
+        }
+
+        .project-card {
+            min-width: 350px;
+            height: 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pagination-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination-dots .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pagination-dots .dot.active {
+            background-color: #333;
+        }
+
+        .btn-project {
+            display: inline-flex;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-project:hover {
+            background-color: #333;
+        }
+
+        .btn-project i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* ------------------ Yettinchi bo'lim (Mijozlar fikrlari) ------------------ */
+        .testimonials-section {
+            padding: 50px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .testimonials-section .section-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .testimonials-section .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonials-cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 350px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .testimonial-card .client-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .client-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .testimonial-card .client-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .testimonial-card .client-info p {
+            font-size: 14px;
+            color: #777;
+            margin: 0;
+        }
+
+        .testimonial-card .rating {
+            color: #fdd835; /* Sariq rang */
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .rating .fa-star {
+            margin-right: 2px;
+        }
+
+        .testimonial-card .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            color: #eee;
+            z-index: 1;
+        }
+
+        .testimonial-card .testimonial-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .verified-label {
+            font-size: 13px;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* ------------------ Sakkizinchi bo'lim (Aloqa shakli) ------------------ */
+        .contact-section {
+            padding: 50px 20px;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-card {
+            max-width: 1000px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .contact-info-block {
+            width: 40%;
+            background-color: #2c2c2c;
+            color: #fff;
+            padding: 50px;
+            box-sizing: border-box;
+        }
+
+        .contact-info-block h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-block p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .contact-info-block .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-block .contact-item i {
+            width: 30px;
+            height: 30px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            margin-right: 15px;
+        }
+
+        .contact-info-block .contact-item .label {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .contact-info-block .contact-item .value a, .contact-info-block .contact-item .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: block;
+        }
+
+        .contact-form-block {
+            width: 60%;
+            padding: 50px;
+            box-sizing: border-box;
+        }
+
+        .contact-form-block h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .contact-form-block p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .contact-form-block .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .contact-form-block .form-group .form-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #999;
+        }
+
+        .contact-form-block input, .contact-form-block textarea {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .contact-form-block textarea {
+            padding: 15px;
+            height: 120px;
+            resize: none;
+        }
+
+        .contact-form-block button {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-form-block button:hover {
+            background-color: #333;
+        }
+
+        .contact-form-block .privacy-text {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+
+        /* ------------------ To'qqizinchi bo'lim (Footer) ------------------ */
+        .main-footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 20px 20px;
+            text-align: left;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column .logo-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .footer-column .description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-column p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ccc;
+            margin: 0;
+        }
+
+        .footer-column p + p {
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            text-align: center;
+        }
+
+        .footer-bottom hr {
+            border: none;
+            border-top: 1px solid #444;
+            margin: 20px 0;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #888;
+            margin: 0;
+        }
+
+        /* ------------------ Responsive uslublar ------------------ */
+        @media (max-width: 992px) {
+            .header { padding: 15px 30px; }
+            .hero-section { padding: 0 30px; height: 600px; }
+            .hero-content h2 { font-size: 48px; }
+            .hero-content p { font-size: 16px; }
+            .granite-card { flex-direction: column; }
+            .granite-image-container, .granite-content { width: 100%; }
+            .projects-slider-nav { display: none; }
+            .projects-slider-container { flex-direction: column; }
+            .contact-card { flex-direction: column; }
+            .contact-info-block, .contact-form-block { width: 100%; }
+            .footer-content { gap: 20px; }
+            .project-card { min-width: 90%; }
+        }
+
+        @media (max-width: 768px) {
+            .header-nav { flex-wrap: wrap; justify-content: center; }
+            .header-nav ul { width: 100%; justify-content: center; margin-bottom: 10px; }
+            .header { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .header-logo, .header-contact { width: 100%; text-align: center; }
+            .hero-section { height: 500px; padding: 0 20px; }
+            .hero-content { text-align: center; }
+            .hero-buttons { justify-content: center; flex-wrap: wrap; }
+            .hero-content h2 { font-size: 40px; }
+
+            .cards-container, .why-us-cards-container, .testimonials-cards-container { flex-direction: column; align-items: center; }
+            .card, .why-us-card, .product-card, .project-card, .testimonial-card { width: 90%; }
+            .benefits-section .section-title, .catalog-section .section-title, .why-us-section .section-title, .projects-section .section-title, .testimonials-section .section-title, .contact-form-block h2, .contact-info-block h2 { font-size: 28px; }
+
+            .product-cards-container { flex-direction: column; align-items: center; }
+            .granite-content { padding: 30px; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .footer-column { text-align: center; }
+            .footer-column ul { display: flex; flex-direction: column; align-items: center; }
+            .projects-cards-wrapper { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-logo">
+            <h1>MWM Stone</h1>
+            <p data-translate="slogan">Природная элегантность для вашего дома</p>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li><a href="#benefits-section" data-translate="advantages">Преимущества</a></li>
+                <li><a href="#catalog-section" data-translate="catalog">Каталог</a></li>
+                <li><a href="#projects-section" data-translate="projects">Проекты</a></li>
+                <li><a href="#testimonials-section" data-translate="reviews">Отзывы</a></li>
+                <li><a href="#contact-section" data-translate="contacts">Контакты</a></li>
+            </ul>
+            <div class="language-switcher">
+                <span data-lang="uz">UZ</span>
+                <span data-lang="uz_kr">ЎЗ</span>
+                <span data-lang="ru">RU</span>
+            </div>
+        </nav>
+        <div class="header-contact">
+            <a href="tel:+79067980088">
+                <i class="fas fa-phone-alt"></i>
+                +7 (906) 798-00-88
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-section" id="hero-section">
+        <div class="hero-content">
+            <span class="label" data-translate="heroLabel">Натуральный камень для вашего дома</span>
+            <h2 data-translate="heroTitle">Белый известняк</h2>
+            <p data-translate="heroText">Природная элегантность и долговечность для вашего дома, которая прослужит веками</p>
+            <div class="hero-buttons">
+                <a href="#contact-section" class="btn btn-primary" data-translate="btnConsultation">Получить консультацию</a>
+                <a href="#catalog-section" class="btn btn-secondary" data-translate="btnCatalog">Смотреть каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="benefits-section animated-section" id="benefits-section">
+        <h2 class="section-title" data-translate="whyStoneTitle">Почему белый известняк</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="icon-container"><i class="fas fa-shield-alt"></i></div>
+                <h3 data-translate="benefit1Title">Уникальный внешний вид</h3>
+                <p data-translate="benefit1Text">Неповторимая текстура и оттенки придают вашему дому индивидуальность и статус</p>
+            </div>
+            <div class="card">
+                <div class="icon-container"><i class="fas fa-leaf"></i></div>
+                <h3 data-translate="benefit2Title">Экологичность и безопасность</h3>
+                <p data-translate="benefit2Text">100% натуральный материал, безопасный для здоровья и окружающей среды</p>
+            </div>
+            <div class="card">
+                <div class="icon-container"><i class="far fa-clock"></i></div>
+                <h3 data-translate="benefit3Title">Долговечность и надежность</h3>
+                <p data-translate="benefit3Text">Более 100 лет службы, сохраняя эстетическую привлекательность и прочность</p>
+            </div>
+            <div class="card">
+                <div class="icon-container"><i class="fas fa-snowflake"></i></div>
+                <h3 data-translate="benefit4Title">Термостойкость и устойчивость</h3>
+                <p data-translate="benefit4Text">Устойчивость к температурным перепадам и экстремальным погодным условиям</p>
+            </div>
+        </div>
+        <a href="tel:+79067980088" class="phone-button">
+            <i class="fas fa-phone-alt"></i>
+            +7 (906) 798-00-88
+        </a>
+    </div>
+
+    <div class="catalog-section animated-section" id="catalog-section">
+        <h2 class="section-title" data-translate="catalogSectionTitle">Каталог продукции</h2>
+        <p class="section-subtitle" data-translate="catalogSectionSubtitle">Широкий выбор изделий из белого известняка для создания элегантного и долговечного интерьера и экстерьера</p>
+        <div class="product-cards-container">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594954711311-536341d3b259" alt="Fasad plitka">
+                <h3 data-translate="product1">Фасадная плитка</h3>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1582266735510-1845347ef012" alt="Oblitsovka sten">
+                <h3 data-translate="product2">Облицовка стен</h3>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594002766060-f1c5c00e1215" alt="Podokonniki">
+                <h3 data-translate="product3">Подоконники</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="granite-section animated-section">
+        <div class="granite-card">
+            <div class="granite-image-container">
+                <img src="https://googleusercontent.com/file_content/1" alt="Granit turlari">
+            </div>
+            <div class="granite-content">
+                <p class="label" data-translate="graniteLabel">Премиум материал</p>
+                <h2 data-translate="graniteTitle">Гранит - король камня</h2>
+                <p data-translate="graniteText1">Гранит - это натуральный камень, известный своей прочностью и долговечностью, своей кристаллической структурой, он обладает высокой устойчивостью к механическим воздействиям и атмосферным явлениям.</p>
+                <p data-translate="graniteText2">Месторождения высококачественного гранита в Центральной Азии, особенно в горных районах, славятся своими уникальными характеристиками и богатой цветовой палитрой.</p>
+                <a href="#contact-section" class="btn-order" data-translate="btnOrder">
+                    <i class="fas fa-phone-alt"></i>
+                    Заказать
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="why-us-section animated-section" id="why-us-section">
+        <h2 class="section-title" data-translate="whyUsTitle">Почему именно мы?</h2>
+        <div class="why-us-cards-container">
+            <div class="why-us-card">
+                <div class="icon-container">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 data-translate="whyUs1Title">Высочайшая прочность</h3>
+                <p data-translate="whyUs1Text">Непревзойденная прочность и износостойкость материала, превосходящая большинство строительных материалов.</p>
+            </div>
+            <div class="why-us-card">
+                <div class="icon-container">
+                    <i class="fas fa-snowflake"></i>
+                </div>
+                <h3 data-translate="whyUs2Title">Термостойкость</h3>
+                <p data-translate="whyUs2Text">Устойчивость к любым температурным условиям, от экстремального холода до высоких температур.</p>
+            </div>
+            <div class="why-us-card">
+                <div class="icon-container">
+                    <i class="far fa-clock"></i>
+                </div>
+                <h3 data-translate="whyUs3Title">Долговечность</h3>
+                <p data-translate="whyUs3Text">Срок службы более 100 лет без потери качества, сохраняя эстетическую привлекательность.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="projects-section animated-section" id="projects-section">
+        <h2 class="section-title" data-translate="projectsTitle">Наши проекты</h2>
+        <p class="section-subtitle" data-translate="projectsSubtitle">Галерея наших лучших работ с использованием натурального камня в различных архитектурных решениях</p>
+
+        <div class="projects-slider-container">
+            <div class="projects-slider-nav left"><i class="fas fa-chevron-left"></i></div>
+            <div class="projects-slider-nav right"><i class="fas fa-chevron-right"></i></div>
+
+            <div class="projects-cards-wrapper">
+                <div class="project-card">
+                    <img src="https://googleusercontent.com/file_content/2" alt="Tashqi fasad proyektlari">
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1596700858169-d46e0310a08e" alt="Zinalar proyektlari">
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1621257406180-2d887a03ae46" alt="Interyer dizayn proyektlari">
+                </div>
+                 <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1594954711311-536341d3b259" alt="O'zbekiston proyektlari">
+                </div>
+                 <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1582266735510-1845347ef012" alt="Toshkent proyektlari">
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <a href="#contact-section" class="btn-project" data-translate="btnProjects">
+            <i class="fas fa-phone-alt"></i>
+            Заказать проект
+        </a>
+    </div>
+
+    <div class="testimonials-section animated-section" id="testimonials-section">
+        <h2 class="section-title" data-translate="reviewsTitle">Отзывы клиентов</h2>
+        <p class="section-subtitle" data-translate="reviewsSubtitle">Что говорят наши клиенты о качестве нашей продукции и услуг</p>
+
+        <div class="testimonials-cards-container">
+            <div class="testimonial-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Алексей Петров">
+                    <div>
+                        <h3 data-translate="client1Name">Алексей Петров</h3>
+                        <p data-translate="client1Role">Владелец загородного дома</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text" data-translate="client1Review">Использовали белый известняк для отделки фасада нашего дома. Результат превзошел все ожидания! Дом выглядит роскошно и элегантно.</p>
+                <p class="verified-label" data-translate="verifiedClient">Проверенный клиент</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Елена Смирнова">
+                    <div>
+                        <h3 data-translate="client2Name">Елена Смирнова</h3>
+                        <p data-translate="client2Role">Дизайнер интерьеров</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text" data-translate="client2Review">Регулярно рекомендую продукцию компании своим клиентам. Качество материала всегда на высоте, а разнообразные варианты отделки впечатляют.</p>
+                <p class="verified-label" data-translate="verifiedClient">Проверенный клиент</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Дмитрий Иванов">
+                    <div>
+                        <h3 data-translate="client3Name">Дмитрий Иванов</h3>
+                        <p data-translate="client3Role">Строительная компания</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text" data-translate="client3Review">Сотрудничаем с компанией уже более 5 лет. Поставки всегда в срок, материал высочайшего качества. Наши клиенты всегда довольны результатом.</p>
+                <p class="verified-label" data-translate="verifiedClient">Проверенный клиент</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-section animated-section" id="contact-section">
+        <div class="contact-card">
+            <div class="contact-info-block">
+                <h2 data-translate="contactTitle">Свяжитесь с нами</h2>
+                <p data-translate="contactSubtitle">Наши специалисты готовы ответить на все ваши вопросы и помочь с выбором материалов</p>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <p class="label" data-translate="phoneLabel">Телефон</p>
+                        <p class="value"><a href="tel:+79067980088">+7 (906) 798-00-88</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <p class="label" data-translate="emailLabel">Email</p>
+                        <p class="value"><a href="mailto:info@beliy-izvestnyak.ru">info@beliy-izvestnyak.ru</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="far fa-clock"></i>
+                    <div>
+                        <p class="label" data-translate="workingHoursLabel">Рабочее время</p>
+                        <p class="value" data-translate="workingHoursValue">Пн-Пт: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-block">
+                <h2 data-translate="formTitle">Получите бесплатную консультацию</h2>
+                <p data-translate="formSubtitle">Оставьте свои контактные данные, и наш специалист свяжется с вами</p>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <i class="fas fa-user form-icon"></i>
+                        <input type="text" id="name" name="name" data-translate-placeholder="namePlaceholder" placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-phone-alt form-icon"></i>
+                        <input type="tel" id="phone" name="phone" data-translate-placeholder="phonePlaceholder" placeholder="Ваш телефон">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="question" name="question" data-translate-placeholder="questionPlaceholder" placeholder="Ваш вопрос (необязательно)"></textarea>
+                    </div>
+                    <button type="submit" data-translate="sendButton">Отправить заявку</button>
+                    <p class="privacy-text" data-translate="privacyText">Нажимая на кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+                    <div id="form-message" style="margin-top: 15px; text-align: center;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer animated-section">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="logo-name">MWM Stone</h3>
+                <p class="description" data-translate="footerDescription">Натуральный камень для элегантных и долговечных решений</p>
+            </div>
+            <div class="footer-column">
+                <h3 data-translate="footerCompany">Компания</h3>
+                <ul>
+                    <li><a href="#" data-translate="aboutUs">О нас</a></li>
+                    <li><a href="#" data-translate="production">Производство</a></li>
+                    <li><a href="#" data-translate="delivery">Доставка</a></li>
+                    <li><a href="#contact-section" data-translate="contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 data-translate="footerProducts">Продукция</h3>
+                <ul>
+                    <li><a href="#catalog-section" data-translate="product1">Фасадная плитка</a></li>
+                    <li><a href="#catalog-section" data-translate="product2">Облицовка стен</a></li>
+                    <li><a href="#catalog-section" data-translate="product3">Подоконники</a></li>
+                    <li><a href="#" data-translate="product4">Ступени</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3 data-translate="footerContacts">Контакты</h3>
+                <p data-translate="footerAddress">г. Москва, ул. Каменная, 123</p>
+                <p><a href="tel:+79067980088">+7 (906) 798-00-88</a></p>
+                <p><a href="mailto:info@beliy-izvestnyak.ru">info@beliy-izvestnyak.ru</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p data-translate="footerCopyright">2025 ООО "Белый известняк". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Til uchun tarjimalar obyekti
+        const translations = {
+            ru: {
+                pageTitle: "To'liq sayt sahifasi",
+                slogan: "Природная элегантность для вашего дома",
+                advantages: "Преимущества",
+                catalog: "Каталог",
+                projects: "Проекты",
+                reviews: "Отзывы",
+                contacts: "Контакты",
+                heroLabel: "Натуральный камень для вашего дома",
+                heroTitle: "Белый известняк",
+                heroText: "Природная элегантность и долговечность для вашего дома, которая прослужит веками",
+                btnConsultation: "Получить консультацию",
+                btnCatalog: "Смотреть каталог",
+                whyStoneTitle: "Почему белый известняк",
+                benefit1Title: "Уникальный внешний вид",
+                benefit1Text: "Неповторимая текстура и оттенки придают вашему дому индивидуальность и статус",
+                benefit2Title: "Экологичность и безопасность",
+                benefit2Text: "100% натуральный материал, безопасный для здоровья и окружающей среды",
+                benefit3Title: "Долговечность и надежность",
+                benefit3Text: "Более 100 лет службы, сохраняя эстетическую привлекательность и прочность",
+                benefit4Title: "Термостойкость и устойчивость",
+                benefit4Text: "Устойчивость к температурным перепадам и экстремальным погодным условиям",
+                catalogSectionTitle: "Каталог продукции",
+                catalogSectionSubtitle: "Широкий выбор изделий из белого известняка для создания элегантного и долговечного интерьера и экстерьера",
+                product1: "Фасадная плитка",
+                product2: "Облицовка стен",
+                product3: "Подоконники",
+                product4: "Ступени",
+                graniteLabel: "Премиум материал",
+                graniteTitle: "Гранит - король камня",
+                graniteText1: "Гранит - это натуральный камень, известный своей прочностью и долговечностью, своей кристаллической структурой, он обладает высокой устойчивостью к механическим воздействиям и атмосферным явлениям.",
+                graniteText2: "Месторождения высококачественного гранита в Центральной Азии, особенно в горных районах, славятся своими уникальными характеристиками и богатой цветовой палитрой.",
+                btnOrder: "Заказать",
+                whyUsTitle: "Почему именно мы?",
+                whyUs1Title: "Высочайшая прочность",
+                whyUs1Text: "Непревзойденная прочность и износостойкость материала, превосходящая большинство строительных материалов.",
+                whyUs2Title: "Термостойкость",
+                whyUs2Text: "Устойчивость к любым температурным условиям, от экстремального холода до высоких температур.",
+                whyUs3Title: "Долговечность",
+                whyUs3Text: "Срок службы более 100 лет без потери качества, сохраняя эстетическую привлекательность.",
+                projectsTitle: "Наши проекты",
+                projectsSubtitle: "Галерея наших лучших работ с использованием натурального камня в различных архитектурных решениях",
+                btnProjects: "Заказать проект",
+                reviewsTitle: "Отзывы клиентов",
+                reviewsSubtitle: "Что говорят наши клиенты о качестве нашей продукции и услуг",
+                client1Name: "Алексей Петров",
+                client1Role: "Владелец загородного дома",
+                client1Review: "Использовали белый известняк для отделки фасада нашего дома. Результат превзошел все ожидания! Дом выглядит роскошно и элегантно.",
+                client2Name: "Елена Смирнова",
+                client2Role: "Дизайнер интерьеров",
+                client2Review: "Регулярно рекомендую продукцию компании своим клиентам. Качество материала всегда на высоте, а разнообразные варианты отделки впечатляют.",
+                client3Name: "Дмитрий Иванов",
+                client3Role: "Строительная компания",
+                client3Review: "Сотрудничаем с компанией уже более 5 лет. Поставки всегда в срок, материал высочайшего качества. Наши клиенты всегда довольны результатом.",
+                verifiedClient: "Проверенный клиент",
+                contactTitle: "Свяжитесь с нами",
+                contactSubtitle: "Наши специалисты готовы ответить на все ваши вопросы и помочь с выбором материалов",
+                phoneLabel: "Телефон",
+                emailLabel: "Email",
+                workingHoursLabel: "Рабочее время",
+                workingHoursValue: "Пн-Пт: 9:00 - 18:00",
+                formTitle: "Получите бесплатную консультацию",
+                formSubtitle: "Оставьте свои контактные данные, и наш специалист свяжется с вами",
+                namePlaceholder: "Ваше имя",
+                phonePlaceholder: "Ваш телефон",
+                questionPlaceholder: "Ваш вопрос (необязательно)",
+                sendButton: "Отправить заявку",
+                privacyText: "Нажимая на кнопку, вы соглашаетесь с политикой конфиденциальности",
+                formError: "Iltimos, ism va telefon raqamingizni kiriting.",
+                sendingMessage: "Yuborilmoqda...",
+                formSuccess: "So'rovnoma muvaffaqiyatli yuborildi!",
+                footerDescription: "Натуральный камень для элегантных и долговечных решений",
+                footerCompany: "Компания",
+                footerProducts: "Продукция",
+                footerContacts: "Контакты",
+                footerAddress: "г. Москва, ул. Каменная, 123",
+                footerCopyright: "2025 ООО \"Белый известняк\". Все права защищены."
+            },
+            uz: {
+                pageTitle: "To'liq sayt sahifasi",
+                slogan: "Uyingiz uchun tabiiy nafislik",
+                advantages: "Afzalliklar",
+                catalog: "Katalog",
+                projects: "Loyihalar",
+                reviews: "Fikrlar",
+                contacts: "Kontaktlar",
+                heroLabel: "Uyingiz uchun tabiiy tosh",
+                heroTitle: "Oq ohaktosh",
+                heroText: "Uyingiz uchun tabiiy nafislik va mustahkamlik, asrlar davomida xizmat qiladi",
+                btnConsultation: "Konsultatsiya olish",
+                btnCatalog: "Katalogga qarash",
+                whyStoneTitle: "Nima uchun oq ohaktosh",
+                benefit1Title: "Noyob tashqi ko'rinish",
+                benefit1Text: "Takrorlanmas tuzilish va ranglar uyingizga o'ziga xoslik va maqom beradi",
+                benefit2Title: "Ekologik toza va xavfsiz",
+                benefit2Text: "100% tabiiy material, sog'liq va atrof-muhit uchun xavfsiz",
+                benefit3Title: "Uzoq umr va ishonchlilik",
+                benefit3Text: "100 yildan ortiq xizmat muddati, estetik jozibasi va mustahkamligini saqlagan holda",
+                benefit4Title: "Termik chidamlilik va barqarorlik",
+                benefit4Text: "Harorat o'zgarishlari va ekstremal ob-havo sharoitlariga chidamlilik",
+                catalogSectionTitle: "Mahsulotlar katalogi",
+                catalogSectionSubtitle: "Oq ohaktoshdan yasalgan mahsulotlarning keng tanlovi, nafis va mustahkam interyer va eksteryer yaratish uchun",
+                product1: "Fasad plitkasi",
+                product2: "Devor qoplamasi",
+                product3: "Deraza tokchalari",
+                product4: "Zinalar",
+                graniteLabel: "Premium material",
+                graniteTitle: "Granit - toshlar qiroli",
+                graniteText1: "Granit - bu o'zining mustahkamligi va uzoq umri bilan mashhur bo'lgan tabiiy tosh, kristalli tuzilishi tufayli u mexanik ta'sirlarga va atmosfera hodisalariga yuqori darajada chidamli.",
+                graniteText2: "Markaziy Osiyodagi, ayniqsa tog'li hududlardagi yuqori sifatli granit konlari o'zining noyob xususiyatlari va boy ranglar palitrasi bilan mashhur.",
+                btnOrder: "Buyurtma berish",
+                whyUsTitle: "Nega aynan biz?",
+                whyUs1Title: "Yuqori mustahkamlik",
+                whyUs1Text: "Ko'pgina qurilish materiallaridan ustun bo'lgan, misli ko'rilmagan mustahkamlik va eskirishga chidamlilik.",
+                whyUs2Title: "Termik chidamlilik",
+                whyUs2Text: "Ekstremal sovuqdan yuqori haroratlargacha bo'lgan har qanday harorat sharoitlariga chidamlilik.",
+                whyUs3Title: "Uzoq umr",
+                whyUs3Text: "Sifatini yo'qotmasdan 100 yildan ortiq xizmat muddati, estetik jozibasini saqlagan holda.",
+                projectsTitle: "Bizning loyihalarimiz",
+                projectsSubtitle: "Tabiiy toshdan turli arxitektura yechimlarida foydalanilgan eng yaxshi ishlarimiz galereyasi",
+                btnProjects: "Loyihaga buyurtma berish",
+                reviewsTitle: "Mijozlar fikrlari",
+                reviewsSubtitle: "Mijozlarimiz mahsulotimiz va xizmatlarimiz sifati haqida nima deydi",
+                client1Name: "Алексей Петров",
+                client1Role: "Qishloq uyi egasi",
+                client1Review: "Uyimiz fasadini pardozlash uchun oq ohaktoshdan foydalandik. Natija barcha kutganimizdan ham oshib tushdi! Uy hashamatli va nafis ko'rinishga ega.",
+                client2Name: "Елена Смирнова",
+                client2Role: "Interyer dizayneri",
+                client2Review: "Muntazam ravishda kompaniya mahsulotlarini o'z mijozlarimga tavsiya qilaman. Material sifati doimiy ravishda yuqori darajada, pardozlashning turli xil variantlari esa hayratga soladi.",
+                client3Name: "Дмитрий Иванов",
+                client3Role: "Qurilish kompaniyasi",
+                client3Review: "Kompaniya bilan 5 yildan ortiq vaqtdan beri hamkorlik qilamiz. Yetkazib berish doimo o'z vaqtida, material esa eng yuqori sifatga ega. Mijozlarimiz natijadan doim mamnun.",
+                verifiedClient: "Tasdiqlangan mijoz",
+                contactTitle: "Biz bilan bog'laning",
+                contactSubtitle: "Mutaxassislarimiz barcha savollaringizga javob berishga va material tanlashda yordam berishga tayyor",
+                phoneLabel: "Telefon",
+                emailLabel: "Email",
+                workingHoursLabel: "Ish vaqti",
+                workingHoursValue: "Du-Ju: 9:00 - 18:00",
+                formTitle: "Bepul konsultatsiya oling",
+                formSubtitle: "Kontakt ma'lumotlaringizni qoldiring, mutaxassisimiz siz bilan bog'lanadi",
+                namePlaceholder: "Ismingiz",
+                phonePlaceholder: "Telefon raqamingiz",
+                questionPlaceholder: "Savolingiz (ixtiyoriy)",
+                sendButton: "So'rov yuborish",
+                privacyText: "Tugmani bosib, siz maxfiylik siyosatiga rozilik bildirasiz",
+                formError: "Iltimos, ism va telefon raqamingizni kiriting.",
+                sendingMessage: "Yuborilmoqda...",
+                formSuccess: "So'rovnoma muvaffaqiyatli yuborildi!",
+                footerDescription: "Nafis va mustahkam yechimlar uchun tabiiy tosh",
+                footerCompany: "Kompaniya",
+                footerProducts: "Mahsulotlar",
+                footerContacts: "Kontaktlar",
+                footerAddress: "Moskva sh., Tosh ko'chasi, 123",
+                footerCopyright: "2025 \"Oq ohaktosh\" MCHJ. Barcha huquqlar himoyalangan."
+            },
+            uz_kr: {
+                pageTitle: "Тўлиқ сайт саҳифаси",
+                slogan: "Уйингиз учун табиий нафислик",
+                advantages: "Афзалликлар",
+                catalog: "Каталог",
+                projects: "Лойиҳалар",
+                reviews: "Фикрлар",
+                contacts: "Контактлар",
+                heroLabel: "Уйингиз учун табиий тош",
+                heroTitle: "Оқ оҳактош",
+                heroText: "Уйингиз учун табиий нафислик ва мустаҳкамлик, асрлар давомида хизмат қилади",
+                btnConsultation: "Консультация олиш",
+                btnCatalog: "Каталогга қараш",
+                whyStoneTitle: "Нима учун оқ оҳактош",
+                benefit1Title: "Ноёб ташқи кўриниш",
+                benefit1Text: "Такрорланмас тузилиш ва ранглар уйингизга ўзига хослик ва мақом беради",
+                benefit2Title: "Экологик тоза ва хавфсиз",
+                benefit2Text: "100% табиий материал, соғлиқ ва атроф-муҳит учун хавфсиз",
+                benefit3Title: "Узоқ умр ва ишончлилик",
+                benefit3Text: "100 йилдан ортиқ хизмат муддати, эстетик жозибаси ва мустаҳкамлигини сақлаган ҳолда",
+                benefit4Title: "Термик чидамлилик ва барқарорлик",
+                benefit4Text: "Ҳарорат ўзгаришлари ва экстремал об-ҳаво шароитларига чидамлилик",
+                catalogSectionTitle: "Маҳсулотлар каталоги",
+                catalogSectionSubtitle: "Оқ оҳактошдан ясалган маҳсулотларнинг кенг танлови, нафис ва мустаҳкам интерьер ва экстерьер яратиш учун",
+                product1: "Фасад плиткаси",
+                product2: "Девор қопламаси",
+                product3: "Дераза токчалари",
+                product4: "Зиналар",
+                graniteLabel: "Премиум материал",
+                graniteTitle: "Гранит - тошлар қироли",
+                graniteText1: "Гранит - бу ўзининг мустаҳкамлиги ва узоқ умри билан машҳур бўлган табиий тош, кристалли тузилиши туфайли у механик таъсирларга ва атмосфера ҳодисаларига юқори даражада чидамли.",
+                graniteText2: "Марказий Осиёдаги, айниқса тоғли ҳудудлардаги юқори сифатли гранит конлари ўзининг ноёб хусусиятлари ва бой ранглар палитраси билан машҳур.",
+                btnOrder: "Буюртма бериш",
+                whyUsTitle: "Нега айнан биз?",
+                whyUs1Title: "Юқори мустаҳкамлик",
+                whyUs1Text: "Кўпгина қурилиш материалларидан устун бўлган, мисли кўрилмаган мустаҳкамлик ва эскиришга чидамлилик.",
+                whyUs2Title: "Термик чидамлилик",
+                whyUs2Text: "Экстремал совуқдан юқори ҳароратларгача бўлган ҳар қандай ҳарорат шароитларига чидамлилик.",
+                whyUs3Title: "Узоқ умр",
+                whyUs3Text: "Сифатини йўқотмасдан 100 йилдан ортиқ хизмат муддати, эстетик жозибасини сақлаган ҳолда.",
+                projectsTitle: "Бизнинг лойиҳаларимиз",
+                projectsSubtitle: "Табиий тошдан турли архитектура ечимларида фойдаланилган энг яхши ишларимиз галереяси",
+                btnProjects: "Лойиҳага буюртма бериш",
+                reviewsTitle: "Мижозлар фикрлари",
+                reviewsSubtitle: "Мижозларимиз маҳсулотимиз ва хизматларимиз сифати ҳақида нима дейди",
+                client1Name: "Алексей Петров",
+                client1Role: "Қишлоқ уйи эгаси",
+                client1Review: "Уйимиз фасадини пардозлаш учун оқ оҳактошдан фойдаландик. Натижа барча кутганимиздан ҳам ошиб тушди! Уй ҳашаматли ва нафис кўринишга эга.",
+                client2Name: "Елена Смирнова",
+                client2Role: "Интерьер дизайнери",
+                client2Review: "Мунтазам равишда компания маҳсулотларини ўз мижозларимга тавсия қиламан. Материал сифати доимий равишда юқори даражада, пардозлашнинг турли хил вариантлари эса ҳайратга солади.",
+                client3Name: "Дмитрий Иванов",
+                client3Role: "Қурилиш компанияси",
+                client3Review: "Компания билан 5 йилдан ортиқ вақтдан бери ҳамкорлик қиламиз. Етказиб бериш доимо ўз вақтида, материал эса энг юқори сифатга эга. Мижозларимиз натижадан доим мамнун.",
+                verifiedClient: "Тасдиқланган мижоз",
+                contactTitle: "Биз билан боғланинг",
+                contactSubtitle: "Мутахассисларимиз барча саволларингизга жавоб беришга ва материал танлашда ёрдам беришга тайёр",
+                phoneLabel: "Телефон",
+                emailLabel: "Email",
+                workingHoursLabel: "Иш вақти",
+                workingHoursValue: "Ду-Жу: 9:00 - 18:00",
+                formTitle: "Бепул консультация олинг",
+                formSubtitle: "Контакт маълумотларингизни қолдиринг, мутахассисимиз сиз билан боғланади",
+                namePlaceholder: "Исмингиз",
+                phonePlaceholder: "Телефон рақамингиз",
+                questionPlaceholder: "Саволингиз (ихтиёрий)",
+                sendButton: "Сўров юбориш",
+                privacyText: "Тугмани босиб, сиз махфийлик сиёсатига розилик билдирасиз",
+                formError: "Илтимос, исм ва телефон рақамингизни киритинг.",
+                sendingMessage: "Юборилмоқда...",
+                formSuccess: "Сўровнома муваффақиятли юборилди!",
+                footerDescription: "Нафис ва мустаҳкам ечимлар учун табиий тош",
+                footerCompany: "Компания",
+                footerProducts: "Маҳсулотлар",
+                footerContacts: "Контактлар",
+                footerAddress: "Москва ш., Тош кўчаси, 123",
+                footerCopyright: "2025 \"Оқ оҳактош\" МЧЖ. Барча ҳуқуқлар ҳимояланган."
+            }
+        };
+
+        const languageElements = document.querySelectorAll('[data-translate]');
+        const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+        const langSwitcher = document.querySelector('.language-switcher');
+        let currentLang = localStorage.getItem('lang') || 'ru';
+
+        function updateContent(lang) {
+            // Matnli elementlarni yangilash
+            languageElements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Placeholder atributlarini yangilash
+            placeholderElements.forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[lang][key]) {
+                    element.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+            
+            // Faol tilni belgilash
+            document.querySelectorAll('.language-switcher span').forEach(span => {
+                span.classList.remove('active');
+            });
+            document.querySelector(`span[data-lang="${lang}"]`).classList.add('active');
+
+            // Sahifa tilini o'zgartirish
+            document.documentElement.lang = lang;
+
+            // `title` tagini yangilash
+            document.title = translations[lang].pageTitle;
+        }
+
+        langSwitcher.addEventListener('click', (event) => {
+            const newLang = event.target.dataset.lang;
+            if (newLang && newLang !== currentLang) {
+                currentLang = newLang;
+                localStorage.setItem('lang', currentLang);
+                updateContent(currentLang);
+            }
+        });
+
+        // Sahifa yuklanganda tilni o'rnatish
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent(currentLang);
+        });
+
+        // Scroll animatsiyasi
+        const animatedSections = document.querySelectorAll('.animated-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        animatedSections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Proyektlar slayderi funksionalligi
+        const projectsSlider = document.querySelector('.projects-cards-wrapper');
+        const projectCards = document.querySelectorAll('.project-card');
+        const leftBtn = document.querySelector('.projects-slider-nav.left');
+        const rightBtn = document.querySelector('.projects-slider-nav.right');
+        const dots = document.querySelectorAll('.pagination-dots .dot');
+
+        let currentIndex = 0;
+
+        function getCardsPerView() {
+            return window.innerWidth > 992 ? 3 : 1;
+        }
+
+        function updateSlider() {
+            const cardsPerView = getCardsPerView();
+            const cardWidth = projectCards[0].offsetWidth;
+            const gap = 20;
+            const moveDistance = (cardWidth + gap) * currentIndex;
+
+            projectsSlider.style.transform = `translateX(-${moveDistance}px)`;
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+
+            leftBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+            rightBtn.style.visibility = currentIndex >= projectCards.length - cardsPerView ? 'hidden' : 'visible';
+        }
+
+        leftBtn.addEventListener('click', () => {
+            const cardsPerView = getCardsPerView();
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+
+        rightBtn.addEventListener('click', () => {
+            const cardsPerView = getCardsPerView();
+            if (currentIndex < projectCards.length - cardsPerView) {
+                currentIndex++;
+                updateSlider();
+            }
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateSlider();
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            currentIndex = 0;
+            updateSlider();
+        });
+
+        updateSlider();
+
+        // Forma yuborish uchun funksiya
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Sizning Telegram bot tokeni va chat IDingiz
+            const botToken = '7600059104:AAGJQHexJll6ZjfLd4QyXrBsOdZCR0xarSQ';
+            const chatId = '7392353059';
+            const messageElement = document.getElementById('form-message');
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const question = document.getElementById('question').value.trim();
+
+            if (!name || !phone) {
+                messageElement.innerHTML = `<span style="color: red;">${translations[currentLang].formError}</span>`;
+                return;
+            }
+
+            const messageText = `Yangi so'rovnoma!\n\nIsm: ${name}\nTelefon: ${phone}\nSavol: ${question}`;
+
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(messageText)}`;
+
+            messageElement.innerHTML = `<span style="color: blue;">${translations[currentLang].sendingMessage}</span>`;
+
+            fetch(url, { method: 'GET' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        messageElement.innerHTML = `<span style="color: green;">${translations[currentLang].formSuccess}</span>`;
+                        document.getElementById('contactForm').reset();
+                    } else {
+                        messageElement.innerHTML = `<span style="color: red;">${translations[currentLang].formError}</span>`;
+                        console.error('Telegram botdan xato:', data);
+                    }
+                })
+                .catch(error => {
+                    messageElement.innerHTML = `<span style="color: red;">${translations[currentLang].formError}</span>`;
+                    console.error('APIga ulanishda xato:', error);
+                });
+        });
+        
+        // Hero section rasmlarini almashtirish
+        const heroSection = document.getElementById('hero-section');
+        const images = [
+            'https://ic.pics.livejournal.com/creative_vip/13823699/114515/114515_800.jpg',
+            'https://i.pinimg.com/736x/82/2b/2a/822b2a1fe2f96cfb3298384b3d3c8cca.jpg',
+            'https://static.seekingalpha.com/cdn/s3/uploads/getty_images/183875952/image_183875952.jpg?io=getty-c-w1280'
+        ];
+        let currentImageIndex = 0;
+
+        function changeHeroImage() {
+            heroSection.style.backgroundImage = `url('${images[currentImageIndex]}')`;
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+        }
+
+        // Birinchi rasmni yuklash
+        changeHeroImage();
+
+        // Rasmlarni har 5 soniyada almashtirish
+        setInterval(changeHeroImage, 5000);
+    </script>
+</body>
+</html>
